@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blind Box Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C8861A;
+    --gold-light: #F0B84A;
+    --gold-pale: #FDF3E0;
+    --cream: #FDFAF4;
+    --ink: #1A1714;
+    --ink-soft: #4A4540;
+    --muted: #9A948C;
+    --border: #E8E0D0;
+    --coral: #D85A30;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(253,250,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-soft); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cart {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    background: var(--ink); color: var(--cream);
+    padding: 10px 22px; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-weight: 300;
+    transition: background 0.2s;
+  }
+  .nav-cart:hover { background: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #FDF0D5 0%, var(--cream) 70%);
+    z-index: 0;
+  }
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(200,134,26,0.15);
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-ring:nth-child(1) { width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 0s; }
+  .hero-ring:nth-child(2) { width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 1s; border-color: rgba(200,134,26,0.08); }
+  .hero-ring:nth-child(3) { width: 900px; height: 900px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 2s; border-color: rgba(200,134,26,0.05); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 0.45em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-weight: 300;
+    font-size: clamp(64px, 10vw, 110px);
+    line-height: 0.95;
+    color: var(--ink);
+    margin-bottom: 8px;
+    animation: fadeUp 1s ease 0.15s both;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 48px;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+  .hero-desc {
+    font-size: 16px; line-height: 1.7; color: var(--ink-soft);
+    max-width: 420px; margin: 0 auto 48px;
+    animation: fadeUp 1s ease 0.45s both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--cream);
+    padding: 14px 36px; font-family: 'Jost', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    border: none; cursor: pointer; transition: background 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    padding: 14px 36px; font-family: 'Jost', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; padding: 14px 0; background: var(--gold-pale);
+  }
+  .marquee-track {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); padding: 0 40px;
+  }
+  .marquee-dot { color: var(--ink); opacity: 0.3; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SECTION */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-weight: 300;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.1; color: var(--ink); margin-bottom: 16px;
+  }
+  .section-title span { color: var(--gold); }
+
+  /* DROPS / PRODUCTS */
+  .drops { background: var(--cream); }
+  .drops-header { text-align: center; margin-bottom: 64px; }
+  .drops-header p { color: var(--ink-soft); max-width: 400px; margin: 0 auto; font-size: 15px; line-height: 1.7; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px; max-width: 1200px; margin: 0 auto;
+  }
+  .product-card {
+    background: #F5EFE3;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card:hover { transform: translateY(-4px); }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-img {
+    width: 100%; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; position: relative;
+    background: linear-gradient(135deg, #FDF3E0 0%, #F5E6C8 100%);
+  }
+  .product-badge {
+    position: absolute; top: 16px; left: 16px;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    background: var(--ink); color: var(--cream); padding: 5px 12px;
+  }
+  .product-badge.new { background: var(--coral); }
+  .product-overlay {
+    position: absolute; inset: 0; background: rgba(26,23,20,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .product-overlay span {
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--cream); border: 1px solid rgba(255,255,255,0.4);
+    padding: 12px 28px;
+  }
+  .product-info { padding: 24px; }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-style: italic; color: var(--ink); margin-bottom: 6px;
+  }
+  .product-series { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-size: 16px; color: var(--gold); font-weight: 400; }
+  .product-qty { font-size: 10px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--ink); color: var(--cream); }
+  .how .section-title { color: var(--cream); }
+  .how .section-label { color: var(--gold-light); }
+  .how-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 48px; max-width: 1000px; margin: 64px auto 0;
+  }
+  .how-step { text-align: center; }
+  .how-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 72px; color: var(--gold);
+    opacity: 0.3; line-height: 1; margin-bottom: 16px;
+  }
+  .how-title { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); margin-bottom: 12px; }
+  .how-desc { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.5); }
+
+  /* SERIES BANNER */
+  .series-banner {
+    background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 48px; flex-wrap: wrap;
+  }
+  .series-banner-text { max-width: 500px; }
+  .series-banner-text p { color: var(--ink-soft); font-size: 15px; line-height: 1.7; margin-top: 12px; }
+  .series-box-preview {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .mystery-box {
+    width: 90px; height: 90px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+  .mystery-box:hover { transform: scale(1.08); }
+  .mystery-box.gold { background: var(--gold-pale); border-color: var(--gold); font-size: 28px; }
+
+  /* NEWSLETTER */
+  .newsletter { text-align: center; background: var(--cream); }
+  .newsletter .section-title { margin-bottom: 8px; }
+  .newsletter p { color: var(--ink-soft); margin-bottom: 36px; font-size: 15px; }
+  .newsletter-form { display: flex; gap: 0; max-width: 420px; margin: 0 auto; }
+  .newsletter-form input {
+    flex: 1; padding: 14px 20px;
+    border: 1px solid var(--border); border-right: none;
+    font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 300;
+    background: white; color: var(--ink); outline: none;
+  }
+  .newsletter-form input::placeholder { color: var(--muted); }
+  .newsletter-form button {
+    padding: 14px 28px; background: var(--ink); color: var(--cream);
+    border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.4);
+    padding: 48px; display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 20px; color: var(--cream);
+  }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: 11px; letter-spacing: 0.1em; }
+  .footer-links { display: flex; gap: 28px; list-style: none; }
+  .footer-links a { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Blind Box <span>Co.</span></div>
+  <ul class="nav-links">
+    <li><a href="#drops">Drops</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#series">Series</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+  </ul>
+  <button class="nav-cart">Cart (0)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Mystery collectibles — each drop unique</p>
+    <h1 class="hero-title">Blind Box <span>Co.</span></h1>
+    <p class="hero-sub">mystery collectibles &amp; streetwear</p>
+    <p class="hero-desc">Every box holds a secret. Kawaii figures, pastel worlds, and limited streetwear drops — you never know what you'll get.</p>
+    <div class="hero-btns">
+      <a href="#drops" class="btn-primary">Shop Latest Drop</a>
+      <a href="#how" class="btn-secondary">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Mystery Figures</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Blind Box Series</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Limited Drops</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Kawaii Collectibles</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Clean Streetwear</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Halo &amp; Haven Series</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Mystery Figures</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Blind Box Series</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Limited Drops</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Kawaii Collectibles</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Clean Streetwear</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Halo &amp; Haven Series</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="drops" id="drops">
+  <div class="drops-header">
+    <p class="section-label">Latest Drop</p>
+    <h2 class="section-title">Halo &amp; Haven <span>Series 01</span></h2>
+    <p>12 mystery figures. Each one unique. One secret ultra-rare hidden inside every case.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">
+        🎁
+        <div class="product-badge new">New</div>
+        <div class="product-overlay"><span>Add to Cart</span></div>
+      </div>
+      <div class="product-info">
+        <p class="product-series">Halo &amp; Haven — Series 01</p>
+        <h3 class="product-name">Single Mystery Box</h3>
+        <div class="product-footer">
+          <span class="product-price">$14.99</span>
+          <span class="product-qty">In Stock</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#EEF0FF 0%,#D8DCFF 100%)">
+        📦
+        <div class="product-badge">Bundle</div>
+        <div class="product-overlay"><span>Add to Cart</span></div>
+      </div>
+      <div class="product-info">
+        <p class="product-series">Halo &amp; Haven — Series 01</p>
+        <h3 class="product-name">Box of 6</h3>
+        <div class="product-footer">
+          <span class="product-price">$79.99</span>
+          <span class="product-qty">Save $10</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#FFF0EE 0%,#FFD8D0 100%)">
+        ✨
+        <div class="product-badge" style="background:var(--coral)">Ultra Rare</div>
+        <div class="product-overlay"><span>Add to Cart</span></div>
+      </div>
+      <div class="product-info">
+        <p class="product-series">Halo &amp; Haven — Series 01</p>
+        <h3 class="product-name">Full Case of 12</h3>
+        <div class="product-footer">
+          <span class="product-price">$149.99</span>
+          <span class="product-qty">Guaranteed rare</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#1A1714 0%,#2E2820 100%)">
+        👕
+        <div class="product-badge new">New</div>
+        <div class="product-overlay"><span>Add to Cart</span></div>
+      </div>
+      <div class="product-info">
+        <p class="product-series">Streetwear — Drop 01</p>
+        <h3 class="product-name">Logo Tee</h3>
+        <div class="product-footer">
+          <span class="product-price">$39.99</span>
+          <span class="product-qty">S / M / L / XL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div style="text-align:center">
+    <p class="section-label">The Experience</p>
+    <h2 class="section-title">How It Works</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-num">01</div>
+      <h3 class="how-title">Pick Your Box</h3>
+      <p class="how-desc">Choose a single mystery box or bundle up for better value. Every box is sealed — no peeking.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">02</div>
+      <h3 class="how-title">We Ship Fast</h3>
+      <p class="how-desc">Orders packed and shipped within 48 hours. Track your box all the way to your door.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">03</div>
+      <h3 class="how-title">Unbox &amp; Discover</h3>
+      <p class="how-desc">The reveal is the moment. Film it. Post it. Share the magic. Every figure is a surprise.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">04</div>
+      <h3 class="how-title">Collect Them All</h3>
+      <p class="how-desc">12 figures per series. Trade with friends. Hunt for the ultra-rare secret figure hidden in every case.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERIES -->
+<section class="series-banner" id="series">
+  <div class="series-banner-text">
+    <p class="section-label">Coming Soon</p>
+    <h2 class="section-title">Series <span>02</span> — Dropping Soon</h2>
+    <p>A new world, 12 new characters. Sign up to the newsletter and be the first to know when Series 02 drops.</p>
+    <br/>
+    <a href="#newsletter" class="btn-primary">Get Early Access</a>
+  </div>
+  <div class="series-box-preview">
+    <div class="mystery-box">🎁</div>
+    <div class="mystery-box gold">⭐</div>
+    <div class="mystery-box">🎁</div>
+    <div class="mystery-box">🎁</div>
+    <div class="mystery-box gold">✨</div>
+    <div class="mystery-box">🎁</div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <p class="section-label">Stay in the Loop</p>
+  <h2 class="section-title">Get Early <span>Drop Access</span></h2>
+  <p>New series, limited drops, restocks. Be first — sign up.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com"/>
+    <button>Notify Me</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Blind Box <span>Co.</span></div>
+  <p>© 2026 Blind Box Co. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">TikTok</a></li>
+    <li><a href="#">FAQ</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
